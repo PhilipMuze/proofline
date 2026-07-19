@@ -1,0 +1,7 @@
+node_modules/
+artifacts/
+*.png
+fixtures/git-demo/.git/
+fixtures/git-demo/.proofline-git-demo-*-local/
+examples/northstar-storefront/.git/
+examples/northstar-storefront/.proofline-store-*-local/

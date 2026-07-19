@@ -1,0 +1,27 @@
+{
+  "name": "proofline",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Evidence-based review for AI-generated code",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "bin": {
+    "proofline": "bin/proofline-cli.mjs"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "check": "node --check server.js && node --check public/app.js",
+    "demo:setup": "node scripts/setup-git-demo.mjs && node scripts/setup-sample-store.mjs",
+    "ci:annotate": "node scripts/github-annotations.mjs artifacts/proofline-evidence.json"
+  },
+  "dependencies": {
+    "@axe-core/playwright": "^4.10.2",
+    "express": "^4.21.2",
+    "pixelmatch": "^7.1.0",
+    "playwright": "^1.51.1",
+    "pngjs": "^7.0.0"
+  }
+}

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="760" viewBox="0 0 1120 760">
+  <rect width="1120" height="760" fill="#f7f8fc"/>
+  <rect x="110" y="185" width="900" height="390" rx="24" fill="#ffffff" stroke="#e1e5ef" stroke-width="3"/>
+  <circle cx="560" cy="310" r="36" fill="#ebe8ff"/>
+  <path d="M560 288v48M536 312h48" stroke="#6554df" stroke-width="7" stroke-linecap="round"/>
+  <text x="560" y="405" text-anchor="middle" font-family="Arial, sans-serif" font-size="34" font-weight="700" fill="#1b2335">No baseline app supplied</text>
+  <text x="560" y="452" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="#697386">Start a baseline version and add its localhost URL to compare changes.</text>
+</svg>

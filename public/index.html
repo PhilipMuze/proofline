@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Proofline - Evidence for every AI change</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="logo" href="#"><span class="logo-mark">~</span> proofline</a>
+    <nav><a id="nav-evidence" class="active" href="#"><span>+</span> Evidence inbox <b>1</b></a><a id="nav-repositories" href="#"><span>[]</span> Repositories</a><a id="nav-history" href="#"><span>o</span> Audit history</a></nav>
+    <div class="sidebar-bottom"><div class="team"><span class="avatar">PM</span><div><strong>Philip Muze</strong><small>Personal workspace</small></div><span class="chevron">v</span></div></div>
+  </aside>
+  <main>
+    <header><div><p class="eyebrow">EVIDENCE INBOX</p><h1>Changes deserve proof.</h1><p class="subtitle">Review what your coding agent changed - and the evidence that it still works.</p></div><div class="header-actions"><button id="record-journey" class="secondary">Record journey</button><button id="configure-project" class="secondary">Add local project</button><button id="run-audit" class="primary"><span>*</span> Run real sample audit</button></div></header>
+    <section class="connection"><span class="pulse"></span><div><strong id="project-name">Northstar storefront</strong><span id="project-details">Connected demo repository <code>codex/refine-checkout-action</code></span></div><span class="connection-status">Ready to audit</span></section>
+    <section id="empty-state" class="hero-card"><div class="hero-grid"><div><span class="overline">A CHANGE IS WAITING</span><h2 id="hero-title">Did your agent's checkout change actually work?</h2><p id="hero-copy">Proofline runs the important journey, compares what changed, and collects evidence your team can trust.</p><button class="link-button" id="run-audit-alt">Audit this change <span>-></span></button></div><div class="preview-window"><div class="window-bar"><i></i><i></i><i></i><span>evidence.spec.ts</span></div><div class="terminal"><p><em>></em> checking critical user journey</p><p><em>></em> capturing browser evidence</p><p><em>></em> scanning accessibility</p><p class="terminal-last"><b>?</b> awaiting evidence audit</p></div></div></div></section>
+    <section id="loading" class="loading-card hidden"><div class="scanner"></div><div><p class="overline">EVIDENCE RUNNING</p><h2>Proofline is testing the change</h2><p id="loading-text">Starting a clean browser session...</p></div><span class="timer">LIVE</span></section>
+    <section id="report" class="report hidden"></section>
+  </main>
+
+  <dialog id="project-dialog" class="project-dialog">
+    <form id="project-form" method="dialog">
+      <div class="dialog-heading"><div><p class="eyebrow">LOCAL PROJECT PROFILE</p><h2>Audit another web app</h2><p>Start your app locally, then describe the one journey that must keep working.</p></div><button type="button" id="close-dialog" class="icon-button" aria-label="Close">x</button></div>
+      <div class="local-note"><strong>Local-only runner</strong><span>Proofline accepts <code>localhost</code> and <code>127.0.0.1</code> URLs. It never executes or uploads your repository.</span></div>
+      <div class="form-grid">
+        <label>Project name<input id="project-input-name" name="name" required placeholder="Acme dashboard" /></label>
+        <label>Journey name<input id="journey-name" name="journeyName" required placeholder="User signs in" /></label>
+        <label>Candidate app URL<input id="candidate-url" name="candidateUrl" required type="url" placeholder="http://localhost:3000" /></label>
+        <label>Baseline app URL <small>optional</small><input id="baseline-url" name="baselineUrl" type="url" placeholder="http://localhost:3001" /></label>
+        <label>Test page path<input id="journey-path" name="path" value="/" placeholder="/checkout" /></label>
+        <label>Action selector <small>optional</small><input id="action-selector" name="actionSelector" placeholder="#place-order" /></label>
+        <label>Key to press<input id="journey-key" name="key" value="Enter" placeholder="Enter" /></label>
+        <label>Expected selector <small>optional</small><input id="expected-selector" name="expectedSelector" placeholder="#confirmation" /></label>
+      </div>
+      <div class="dialog-footer"><button type="button" id="use-demo-values" class="text-button">Use demo-style values</button><div><button type="button" id="cancel-dialog" class="secondary">Cancel</button><button class="primary" type="submit">Save and run audit</button></div></div>
+    </form>
+  </dialog>
+  <dialog id="recorder-dialog" class="project-dialog recorder-dialog">
+    <form method="dialog"><div class="dialog-heading"><div><p class="eyebrow">JOURNEY RECORDER</p><h2>Record a local user flow</h2><p>Proofline instruments only the local page you choose. It records selectors and events, never typed values.</p></div><button type="button" id="close-recorder" class="icon-button" aria-label="Close">×</button></div>
+      <div class="recorder-bar"><label>Local app URL<input id="recorder-url" type="url" placeholder="http://localhost:3000/checkout" /></label><button id="start-recorder" type="button" class="primary">Start recording</button></div>
+      <div class="recorder-status" id="recorder-status">Set a local URL, then record a click or keyboard action. Use “Mark success element” after the flow completes.</div>
+      <div class="recorder-actions"><button id="mark-success" type="button" class="secondary" disabled>Mark success element</button><button id="copy-journey-config" type="button" class="secondary" disabled>Copy proofline.json entry</button><button id="use-recording" type="button" class="primary" disabled>Use recorded journey</button></div>
+      <div class="recorded-steps" id="recorded-steps"></div><iframe id="recorder-frame" title="Local journey recorder" class="hidden"></iframe>
+    </form>
+  </dialog>
+  <dialog id="history-dialog" class="project-dialog history-dialog">
+    <form method="dialog"><div class="dialog-heading"><div><p class="eyebrow">AUDIT HISTORY</p><h2>Recent evidence runs</h2><p>Saved locally in this browser. Select a report to reopen its evidence.</p></div><button type="button" id="close-history" class="icon-button" aria-label="Close">×</button></div>
+      <div id="history-list" class="history-list"></div>
+      <div class="dialog-footer"><button id="clear-history" type="button" class="text-button">Clear local history</button><div><button type="button" id="close-history-bottom" class="secondary">Close</button></div></div>
+    </form>
+  </dialog>
+
+  <template id="report-template"><section class="report-top"><div><p class="eyebrow">AUDIT COMPLETE</p><h2>Evidence report <span class="blocked-pill">MERGE BLOCKED</span></h2><p class="report-summary"></p></div><div class="trust-score"><span>Confidence score</span><strong class="score"></strong><small>/ 100</small></div></section><section class="metrics"><div><span>Audited targets</span><strong class="file-count"></strong><small>Local project evidence</small></div><div><span>Checks run</span><strong class="check-count"></strong><small>Automated evidence</small></div><div><span>Risk detected</span><strong class="risk-count"></strong><small>Issues need attention</small></div></section><section class="report-grid"><div class="report-main"><article class="panel"><div class="panel-heading"><div><p class="overline">CRITICAL JOURNEY</p><h3 class="journey-title">Checkout completion</h3></div><span class="fail-dot">Failed</span></div><p class="journey-description">Proofline opened the exact target app, exercised the configured journey, and recorded the result.</p><div class="evidence-screens"><figure><img class="baseline-image" alt="Baseline browser evidence"><figcaption class="baseline-caption"><span class="success-dot">o</span> Baseline app</figcaption></figure><figure><img class="candidate-image" alt="Candidate browser evidence"><figcaption class="candidate-caption"><span class="error-dot">o</span> Candidate app</figcaption></figure></div></article><article class="panel"><div class="panel-heading"><div><p class="overline">CHECK RESULTS</p><h3>What Proofline verified</h3></div></div><div class="checks"></div></article><article class="panel prompt-panel"><p class="overline">REPAIR WITH CODEX</p><h3>Give your agent a bounded, evidence-backed task.</h3><pre class="codex-prompt"></pre><button class="copy-button">Copy repair prompt</button></article></div><aside class="report-side"><article class="panel"><p class="overline">AUDIT PROFILE</p><h3>Targets inspected</h3><ul class="files"></ul></article><article class="panel"><p class="overline">ACCESSIBILITY</p><h3>Issues found</h3><div class="violations"></div></article><article class="panel evidence-note"><span>*</span><div><strong>Evidence, not a guess</strong><p>Every result comes from a fresh browser run on the configured local app.</p></div></article></aside></section></template>
+  <script src="/app.js"></script>
+</body>
+</html>
